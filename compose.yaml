@@ -1,0 +1,12 @@
+services:
+  predictive-maintenance:
+    build: .
+    container_name: predictive-maintenance-dashboard
+    ports:
+      - "5000:5000"
+    environment:
+      ALERT_THRESHOLD: "0.70"
+      ALERT_COOLDOWN_SECONDS: "60"
+      # Optional: add a webhook URL here to receive external alerts.
+      # ALERT_WEBHOOK_URL: "https://your-webhook-url"
+    restart: unless-stopped
